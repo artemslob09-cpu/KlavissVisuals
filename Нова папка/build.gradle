@@ -40,7 +40,12 @@ jar {
     }
 }
 
-configurations.configureEach {
+configurations.all {
+    resolutionStrategy {
+        capabilitiesResolution.all {
+            selectHighestVersion()
+        }
+    }
     attributes {
         attribute(DocsType.DOCS_TYPE_ATTRIBUTE, objects.named(DocsType, DocsType.SOURCES))
     }
