@@ -39,3 +39,9 @@ jar {
         rename { "${it}_${project.base.archivesName.get()}"}
     }
 }
+
+configurations.configureEach {
+    attributes {
+        attribute(DocsType.DOCS_TYPE_ATTRIBUTE, objects.named(DocsType, DocsType.SOURCES))
+    }
+}
