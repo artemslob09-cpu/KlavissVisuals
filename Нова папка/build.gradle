@@ -40,13 +40,12 @@ jar {
     }
 }
 
-configurations.all {
-    resolutionStrategy {
-        capabilitiesResolution.all {
-            selectHighestVersion()
+configurations.configureEach { cfg ->
+    if (cfg.canBeResolved) {
+        cfg.incoming.beforeResolve {
+            cfg.resolutionStrategy.componentSelection.all { selection ->
+                selection.reject('skip')
+            }
         }
-    }
-    attributes {
-        attribute(DocsType.DOCS_TYPE_ATTRIBUTE, objects.named(DocsType, DocsType.SOURCES))
     }
 }
