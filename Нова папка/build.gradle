@@ -3,10 +3,6 @@ plugins {
     id 'maven-publish'
 }
 
-loom {
-    downloadJavadoc = false
-}
-
 version = project.mod_version
 group = project.maven_group
 
