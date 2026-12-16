@@ -3,13 +3,16 @@ package com.klaviss.visuals.render;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
+import org.joml.Matrix3x2fStack;
 
 public class RenderUtils {
     public static void drawKLLogo(DrawContext context, int x, int y, float scale) {
         TextRenderer tr = MinecraftClient.getInstance().textRenderer;
-        context.getMatrices().push();
-        context.getMatrices().translate(x, y, 0);
-        context.getMatrices().scale(scale, scale, 1.0f);
+        Matrix3x2fStack matrices = context.getMatrices();
+
+        matrices.pushMatrix();
+        matrices.translate((float) x, (float) y);
+        matrices.scale(scale, scale);
 
         int outlineColor = 0xFF5A2D0C;
         int darkBorder = 0xFF121212;
@@ -31,7 +34,7 @@ public class RenderUtils {
         int kWidth = tr.getWidth("K");
         context.drawText(tr, "L", kWidth - 1, 0, whiteL, false);
 
-        context.getMatrices().pop();
+        matrices.popMatrix();
     }
 
     public static void drawRoundedPanel(DrawContext ctx, int x, int y, int width, int height, int bgColor, int borderColor) {
