@@ -40,12 +40,6 @@ jar {
     }
 }
 
-configurations.configureEach { cfg ->
-    if (cfg.canBeResolved) {
-        cfg.incoming.beforeResolve {
-            cfg.resolutionStrategy.componentSelection.all { selection ->
-                selection.reject('skip')
-            }
-        }
+
     }
 }
