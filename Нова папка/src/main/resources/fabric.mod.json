@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "klaviss",
+  "version": "${version}",
+  "name": "KlavissVisuals",
+  "description": "Advanced Visuals Client for Minecraft 1.21.11 Fabric",
+  "authors": ["KlavissDev"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.klaviss.visuals.KlavissClient"
+    ]
+  },
+  "mixins": [
+    "klaviss.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
