@@ -43,3 +43,11 @@ jar {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
 }
+
+configurations.configureEach { cfg ->
+    if (cfg.canBeResolved) {
+        cfg.incoming.beforeResolve {
+            cfg.attributes.attribute(DocsType.DOCS_TYPE_ATTRIBUTE, objects.named(DocsType, DocsType.SOURCES))
+        }
+    }
+}
