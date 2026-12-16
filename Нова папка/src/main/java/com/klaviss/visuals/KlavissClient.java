@@ -11,10 +11,13 @@ import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
+import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
 public class KlavissClient implements ClientModInitializer {
     private static KeyBinding guiKey;
+    private static final KeyBinding.Category KLAVISS_CATEGORY =
+            KeyBinding.Category.create(Identifier.of("klavissvisuals", "main"));
 
     @Override
     public void onInitializeClient() {
@@ -24,7 +27,7 @@ public class KlavissClient implements ClientModInitializer {
                 "key.klaviss.gui",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                "KlavissVisuals"
+                KLAVISS_CATEGORY
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
