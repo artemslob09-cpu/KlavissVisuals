@@ -20,9 +20,12 @@ jobs:
         with:
           gradle-version: '8.14'
       - name: Build Mod JAR
-        run: gradle build --no-daemon
+        run: gradle build --no-daemon --refresh-dependencies
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: KlavissVisuals-1.21.11
-          path: Нова папка/build/libs/*.jar
+          path: |
+            Нова папка/build/libs/*.jar
+            !Нова папка/build/libs/*-sources.jar
+            !Нова папка/build/libs/*-dev.jar
